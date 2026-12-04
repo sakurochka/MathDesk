@@ -1,0 +1,27 @@
+# .NET build outputs
+**/bin/
+**/obj/
+**/publish/
+TestResults/
+artifacts/
+
+# IDE and local settings
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+
+# Logs and local secrets
+*.log
+*.zip
+.env
+.env.*
+!.env.example
+secrets.json
+**/secrets*.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.pdb

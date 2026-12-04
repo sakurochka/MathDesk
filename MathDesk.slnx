@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/MathDesk.Core/MathDesk.Core.csproj" />
+  <Project Path="src/MathDesk.Desktop/MathDesk.Desktop.csproj" />
+  <Project Path="tests/MathDesk.Core.Tests/MathDesk.Core.Tests.csproj" />
+</Solution>

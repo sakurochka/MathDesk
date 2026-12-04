@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MathDesk.Desktop.Views.ExpressionKeyboard">
+  <StackPanel Spacing="5">
+    <TextBlock Text="Вставить в формулу" FontSize="10" Foreground="#4D5951" />
+    <WrapPanel>
+      <Button Classes="keyboard" Content="sin(" Tag="sin(" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="cos(" Tag="cos(" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="tan(" Tag="tan(" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="sqrt(" Tag="sqrt(" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="ln(" Tag="ln(" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="log(" Tag="log(" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="exp(" Tag="exp(" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="abs(" Tag="abs(" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="π" Tag="π" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="e" Tag="e" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="x" Tag="x" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="t" Tag="t" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="^" Tag="^" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="(" Tag="(" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content=")" Tag=")" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="+" Tag="+" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="−" Tag="−" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="×" Tag="×" Click="OnTokenClick" />
+      <Button Classes="keyboard" Content="÷" Tag="÷" Click="OnTokenClick" />
+    </WrapPanel>
+  </StackPanel>
+</UserControl>

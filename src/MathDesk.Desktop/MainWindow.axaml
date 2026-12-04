@@ -1,0 +1,287 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MathDesk.Desktop.ViewModels"
+        xmlns:views="using:MathDesk.Desktop.Views"
+        x:Class="MathDesk.Desktop.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="MathDesk | Математические инструменты"
+        Width="1180" Height="880" MinWidth="980" MinHeight="700"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*">
+    <Border Grid.Row="0" Background="#E9EDE9" BorderBrush="#C7D0C8" BorderThickness="0,0,0,1" Padding="30,15">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="2" VerticalAlignment="Center">
+          <TextBlock Text="MathDesk" FontSize="17" FontWeight="SemiBold" />
+          <TextBlock Text="Математические инструменты" FontSize="11" Foreground="#4D5951" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="Вычисления выполняются на устройстве" FontSize="11" Foreground="#4D5951" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
+      <TabItem Header="Матрицы">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="32,24" Spacing="18" MaxWidth="1200" HorizontalAlignment="Center">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Решение системы" FontSize="24" FontWeight="SemiBold" />
+              <TextBlock Text="Введите расширенную матрицу и выберите метод решения." FontSize="13" Foreground="#4D5951" />
+            </StackPanel>
+            <Grid ColumnDefinitions="*,18,310">
+              <Border Grid.Column="0" Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="22">
+                <StackPanel Spacing="18">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="3">
+                      <TextBlock Text="Расширенная матрица" FontSize="15" FontWeight="SemiBold" />
+                      <TextBlock Text="Последний столбец содержит правые части уравнений." FontSize="11" Foreground="#4D5951" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="secondary" Content="Загрузить пример" Command="{Binding LoadExampleCommand}" />
+                  </Grid>
+                  <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <TextBlock Text="Число неизвестных" FontSize="12" Foreground="#3D4A41" VerticalAlignment="Center" />
+                    <ComboBox ItemsSource="{Binding Sizes}" SelectedItem="{Binding Size}" MinWidth="76" />
+                  </StackPanel>
+                  <StackPanel Spacing="2">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                      <TextBlock Text="№" Width="36" FontSize="10" Foreground="#4D5951" VerticalAlignment="Center" />
+                      <ItemsControl ItemsSource="{Binding Rows[0].Cells}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate><TextBlock Text="{Binding Header}" Width="70" TextAlignment="Center" FontSize="11" FontWeight="SemiBold" Foreground="#3D4A41" /></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding Rows}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Label}" Width="36" FontSize="11" Foreground="#4D5951" VerticalAlignment="Center" />
+                            <ItemsControl ItemsSource="{Binding Cells}">
+                              <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                              <ItemsControl.ItemTemplate>
+                                <DataTemplate><TextBox Classes="matrix-cell" Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" /></DataTemplate>
+                              </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                          </StackPanel>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                  <TextBlock Text="Введите числа. Дробную часть можно отделять точкой или запятой." FontSize="11" Foreground="#4D5951" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+              <StackPanel Grid.Column="2" Spacing="14">
+                <Border Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="18">
+                  <StackPanel Spacing="13">
+                    <StackPanel Spacing="3">
+                      <TextBlock Text="Метод" FontSize="14" FontWeight="SemiBold" />
+                      <TextBlock Text="Выберите способ решения системы." FontSize="11" Foreground="#4D5951" />
+                    </StackPanel>
+                    <ComboBox ItemsSource="{Binding Methods}" SelectedItem="{Binding SelectedMethod}" HorizontalAlignment="Stretch" />
+                    <TextBlock Text="{Binding SelectedMethodDescription}" FontSize="11" Foreground="#3D4A41" TextWrapping="Wrap" MinHeight="34" />
+                    <Button Classes="primary" Content="Вычислить" Command="{Binding CalculateCommand}" HorizontalAlignment="Stretch" />
+                    <Button Classes="secondary" Content="Очистить матрицу" Command="{Binding ClearCommand}" HorizontalAlignment="Stretch" />
+                  </StackPanel>
+                </Border>
+                <Border Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="18">
+                  <StackPanel Spacing="11">
+                    <TextBlock Text="Результат" FontSize="14" FontWeight="SemiBold" />
+                    <StackPanel Spacing="4">
+                      <TextBlock Text="Значения неизвестных" FontSize="10" Foreground="#4D5951" />
+                      <TextBlock Text="{Binding Solution}" FontSize="16" FontWeight="SemiBold" Foreground="#205A43" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Border Height="1" Background="#D1D8D2" />
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Определитель det(A)" FontSize="11" Foreground="#4D5951" />
+                      <TextBlock Grid.Column="1" Text="{Binding Determinant}" FontSize="11" FontFamily="Consolas, monospace" />
+                    </Grid>
+                    <TextBlock Text="{Binding Status}" FontSize="11" Foreground="#3D4A41" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Grid>
+            <Border Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="20">
+              <StackPanel Spacing="12">
+                <StackPanel Spacing="3">
+                  <TextBlock Text="Ход решения" FontSize="14" FontWeight="SemiBold" />
+                  <TextBlock Text="Основные вычисления выбранного метода." FontSize="11" Foreground="#4D5951" />
+                </StackPanel>
+                <Border Background="#EEF2EE" BorderBrush="#D1D8D2" BorderThickness="1" CornerRadius="4" Padding="14">
+                  <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto">
+                    <TextBlock Text="{Binding Steps}" FontSize="11" FontFamily="Consolas, monospace" Foreground="#344139" TextWrapping="Wrap" />
+                  </ScrollViewer>
+                </Border>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="Интегралы">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="32,24" Spacing="18" MaxWidth="1100" HorizontalAlignment="Center">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Определённый интеграл" FontSize="24" FontWeight="SemiBold" />
+              <TextBlock Text="Численное вычисление методом Симпсона. Результат является приближением." FontSize="13" Foreground="#4D5951" />
+            </StackPanel>
+            <Grid ColumnDefinitions="*,18,310">
+              <Border Grid.Column="0" Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="22">
+                <StackPanel Spacing="15">
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="Подынтегральная функция f(x)" FontSize="12" FontWeight="SemiBold" />
+                    <TextBox Classes="formula-input" Text="{Binding IntegralFunction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" GotFocus="OnExpressionGotFocus" />
+                  </StackPanel>
+                  <views:ExpressionKeyboard TokenPressed="OnTokenPressed" />
+                  <Grid ColumnDefinitions="*,14,*">
+                    <StackPanel Spacing="5">
+                      <TextBlock Text="Нижняя граница a" FontSize="11" Foreground="#4D5951" />
+                      <TextBox Classes="formula-input" Text="{Binding IntegralLower, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="5">
+                      <TextBlock Text="Верхняя граница b" FontSize="11" Foreground="#4D5951" />
+                      <TextBox Classes="formula-input" Text="{Binding IntegralUpper, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                  </Grid>
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="Число отрезков (чётное)" FontSize="11" Foreground="#4D5951" />
+                    <TextBox Classes="formula-input" Text="{Binding IntegralIntervals, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MaxWidth="180" />
+                  </StackPanel>
+                  <TextBlock Text="Поддерживаются x, π, e, скобки и функции sin, cos, tan, sqrt, ln, log, exp, abs. Умножение указывайте явно: 2*x." FontSize="11" Foreground="#4D5951" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+              <StackPanel Grid.Column="2" Spacing="14">
+                <Border Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="18">
+                  <StackPanel Spacing="12">
+                    <TextBlock Text="Вычислить интеграл" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock Text="Составная формула Симпсона использует чётное число отрезков." FontSize="11" Foreground="#4D5951" TextWrapping="Wrap" />
+                    <Button Classes="primary" Content="Вычислить" Command="{Binding CalculateIntegralCommand}" />
+                  </StackPanel>
+                </Border>
+                <Border Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="18">
+                  <StackPanel Spacing="10">
+                    <TextBlock Text="Результат" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding IntegralResult}" FontSize="22" FontWeight="SemiBold" Foreground="#205A43" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding IntegralStatus}" FontSize="11" Foreground="#3D4A41" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="Пределы">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="32,24" Spacing="18" MaxWidth="1100" HorizontalAlignment="Center">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Приближение предела" FontSize="24" FontWeight="SemiBold" />
+              <TextBlock Text="Оцениваем поведение функции по последовательности значений рядом с точкой или на бесконечности." FontSize="13" Foreground="#4D5951" TextWrapping="Wrap" />
+            </StackPanel>
+            <Grid ColumnDefinitions="*,18,310">
+              <Border Grid.Column="0" Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="22">
+                <StackPanel Spacing="15">
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="Функция f(x)" FontSize="12" FontWeight="SemiBold" />
+                    <TextBox Classes="formula-input" Text="{Binding LimitFunction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" GotFocus="OnExpressionGotFocus" />
+                  </StackPanel>
+                  <views:ExpressionKeyboard TokenPressed="OnTokenPressed" />
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="Направление" FontSize="11" Foreground="#4D5951" />
+                    <ComboBox ItemsSource="{Binding LimitModes}" SelectedItem="{Binding LimitMode}" MaxWidth="240" />
+                  </StackPanel>
+                  <StackPanel Spacing="5" IsVisible="{Binding IsLimitPointVisible}">
+                    <TextBlock Text="Точка a" FontSize="11" Foreground="#4D5951" />
+                    <TextBox Classes="formula-input" Text="{Binding LimitPoint, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MaxWidth="180" />
+                  </StackPanel>
+                  <TextBlock Text="Для конечной точки доступны оба односторонних подхода и общий предел. Для бесконечности проверяются значения на растущих по модулю аргументах." FontSize="11" Foreground="#4D5951" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+              <StackPanel Grid.Column="2" Spacing="14">
+                <Border Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="18">
+                  <StackPanel Spacing="12">
+                    <TextBlock Text="Оценить предел" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock Text="Это численная оценка, а не доказательство существования предела." FontSize="11" Foreground="#4D5951" TextWrapping="Wrap" />
+                    <Button Classes="primary" Content="Вычислить" Command="{Binding CalculateLimitCommand}" />
+                  </StackPanel>
+                </Border>
+                <Border Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="18">
+                  <StackPanel Spacing="10">
+                    <TextBlock Text="Оценка" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding LimitResult}" FontSize="19" FontWeight="SemiBold" Foreground="#205A43" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding LimitDetails}" FontSize="11" Foreground="#3D4A41" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="Интегральные уравнения">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="32,24" Spacing="18" MaxWidth="1100" HorizontalAlignment="Center">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Уравнение Фредгольма второго рода" FontSize="24" FontWeight="SemiBold" />
+              <TextBlock Text="φ(x) = g(x) + λ ∫ₐᵇ K(x,t) φ(t) dt. Ищем значения φ на сетке численным методом Найстрёма." FontSize="13" Foreground="#4D5951" TextWrapping="Wrap" />
+            </StackPanel>
+            <Grid ColumnDefinitions="*,18,330">
+              <Border Grid.Column="0" Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="22">
+                <StackPanel Spacing="15">
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="Правая часть g(x)" FontSize="12" FontWeight="SemiBold" />
+                    <TextBox Classes="formula-input" Text="{Binding IntegralEquationForcing, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" GotFocus="OnExpressionGotFocus" />
+                  </StackPanel>
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="Ядро K(x,t)" FontSize="12" FontWeight="SemiBold" />
+                    <TextBox Classes="formula-input" Text="{Binding IntegralEquationKernel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" GotFocus="OnExpressionGotFocus" />
+                  </StackPanel>
+                  <views:ExpressionKeyboard TokenPressed="OnTokenPressed" />
+                  <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Spacing="5">
+                      <TextBlock Text="Параметр λ" FontSize="11" Foreground="#4D5951" />
+                      <TextBox Classes="formula-input" Text="{Binding IntegralEquationLambda, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="5">
+                      <TextBlock Text="Сетка (чётное число отрезков)" FontSize="11" Foreground="#4D5951" />
+                      <TextBox Classes="formula-input" Text="{Binding IntegralEquationIntervals, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                  </Grid>
+                  <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Spacing="5">
+                      <TextBlock Text="Нижняя граница a" FontSize="11" Foreground="#4D5951" />
+                      <TextBox Classes="formula-input" Text="{Binding IntegralEquationLower, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="5">
+                      <TextBlock Text="Верхняя граница b" FontSize="11" Foreground="#4D5951" />
+                      <TextBox Classes="formula-input" Text="{Binding IntegralEquationUpper, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                  </Grid>
+                  <TextBlock Text="Функции: sin, cos, tan, sqrt, ln, log, exp, abs. Переменные: x и t. Умножение записывайте явно, например x*t." FontSize="11" Foreground="#4D5951" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+              <StackPanel Grid.Column="2" Spacing="14">
+                <Border Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="18">
+                  <StackPanel Spacing="12">
+                    <TextBlock Text="Решение на сетке" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock Text="Квадратура Симпсона, затем система решается методом Гаусса. Максимум 100 отрезков." FontSize="11" Foreground="#4D5951" TextWrapping="Wrap" />
+                    <Button Classes="primary" Content="Решить уравнение" Command="{Binding CalculateIntegralEquationCommand}" />
+                    <TextBlock Text="{Binding IntegralEquationStatus}" FontSize="11" Foreground="#3D4A41" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+                <Border Background="#F6F8F5" BorderBrush="#C7D0C8" BorderThickness="1" CornerRadius="7" Padding="18">
+                  <StackPanel Spacing="9">
+                    <TextBlock Text="Приближённые значения φ(x)" FontSize="14" FontWeight="SemiBold" />
+                    <Border Background="#EEF2EE" BorderBrush="#D1D8D2" BorderThickness="1" CornerRadius="4" Padding="10">
+                      <ScrollViewer MaxHeight="310" VerticalScrollBarVisibility="Auto">
+                        <TextBlock Text="{Binding IntegralEquationValues}" FontSize="11" FontFamily="Consolas, monospace" Foreground="#344139" />
+                      </ScrollViewer>
+                    </Border>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</Window>
